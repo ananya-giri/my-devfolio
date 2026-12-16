@@ -174,6 +174,55 @@
     .prop-tr{width:210px;right:4%}.prop-br{width:220px;right:10%}
   }
 
+  /* ================= EDUCATIONAL JOURNEY TIMELINE ================= */
+  .journey{background:#13010D;padding:5rem 1.25rem 6.5rem;overflow:hidden;position:relative}
+  @media(min-width:640px){.journey{padding:6rem 2rem 7.5rem}}
+  @media(min-width:768px){.journey{padding:7rem 2.5rem 8.5rem}}
+  .journey-sub{font-weight:300;text-align:center;opacity:.85;line-height:1.6;
+    font-size:clamp(1rem,2vw,1.25rem);max-width:560px;margin:1.5rem auto 4.5rem}
+  .timeline{position:relative;max-width:1100px;margin:0 auto}
+  .tl-track{position:absolute;top:6px;bottom:6px;left:22px;width:4px;border-radius:999px;
+    background:rgba(246,220,235,.16);transform:translateX(-50%);overflow:hidden}
+  .tl-fill{position:absolute;top:0;left:0;width:100%;height:0;border-radius:999px;
+    background:linear-gradient(180deg,#E0157F,#FF3FA0 55%,#F8752C);
+    box-shadow:0 0 18px rgba(224,21,127,.75);will-change:height}
+  .tl-item{position:relative;width:100%;padding:0 0 2.75rem 3.75rem}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{position:absolute;left:22px;top:2.1rem;width:22px;height:22px;border-radius:50%;z-index:2;
+    background:radial-gradient(circle at 32% 28%,#fff 0%,#FFB0E0 32%,#E0157F 68%,#9A0A5C 100%);
+    border:3px solid #13010D;box-shadow:0 0 0 2px rgba(255,176,224,.65),0 0 22px rgba(224,21,127,.8);
+    transform:translate(-50%,-50%) scale(0);
+    transition:transform .55s cubic-bezier(.34,1.8,.5,1) .15s}
+  .tl-item.in .tl-dot{transform:translate(-50%,-50%) scale(1)}
+  .tl-card{border:2px solid rgba(246,220,235,.32);border-radius:32px;padding:1.6rem;
+    background:linear-gradient(150deg,rgba(224,21,127,.14),rgba(246,220,235,.03) 55%,rgba(248,117,44,.08));
+    opacity:0;transform:translateX(56px);
+    transition:opacity .8s cubic-bezier(.25,.1,.25,1),transform .8s cubic-bezier(.25,.1,.25,1),
+               border-color .25s ease}
+  .tl-item.in .tl-card{opacity:1;transform:translateX(0)}
+  .tl-card:hover{border-color:rgba(255,176,224,.8)}
+  .tl-badge{display:inline-block;border-radius:999px;color:#fff;font-weight:600;
+    font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.42rem .9rem;
+    background:linear-gradient(123deg,#2A0019 7%,#E0157F 37%,#FF3FA0 72%,#F8752C 100%);
+    box-shadow:0 4px 14px rgba(224,21,127,.35)}
+  .tl-score{font-weight:900;line-height:.95;letter-spacing:-.02em;margin:1rem 0 .35rem;
+    font-size:clamp(2.4rem,6vw,3.9rem)}
+  .tl-card h3{font-weight:700;text-transform:uppercase;line-height:1.15;
+    font-size:clamp(1.15rem,2.4vw,1.55rem)}
+  .tl-place{font-weight:600;color:#FFB0E0;margin-top:.3rem;letter-spacing:.04em}
+  .tl-card p.tl-desc{font-weight:300;line-height:1.6;opacity:.82;margin-top:.75rem;font-size:1rem}
+  @media(min-width:860px){
+    .tl-track{left:50%}
+    .tl-item{width:50%;padding-bottom:3.5rem}
+    .tl-item.tl-left{padding-left:0;padding-right:3.75rem;text-align:right}
+    .tl-item.tl-right{margin-left:50%;padding-left:3.75rem;padding-right:0}
+    .tl-item.tl-left .tl-dot{left:auto;right:0;transform:translate(50%,-50%) scale(0)}
+    .tl-item.tl-left.in .tl-dot{transform:translate(50%,-50%) scale(1)}
+    .tl-item.tl-right .tl-dot{left:0}
+    .tl-item.tl-left .tl-card{transform:translateX(-56px)}
+    .tl-item.tl-left.in .tl-card{transform:translateX(0)}
+  }
+
   /* ================= SERVICES / WHAT I DO (white) ================= */
   .services{background:#fff;color:#13010D;border-radius:40px 40px 0 0;
     padding:5rem 1.25rem;position:relative}
@@ -213,6 +262,12 @@
   .edu-line .edu-main{font-weight:600;font-size:1.1rem}
   .edu-line .edu-sub{font-weight:300;opacity:.8}
   .edu-line .edu-score{font-weight:900;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1}
+  .exp-early-label{font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    font-size:.78rem;color:#E0157F;margin:2.75rem 0 1rem}
+  .exp-grid-early{display:grid;grid-template-columns:1fr;gap:1.25rem}
+  @media(min-width:900px){.exp-grid-early{grid-template-columns:1fr 1fr 1fr}}
+  .exp-card-early{padding:1.4rem;border-radius:24px}
+  .exp-card-early .exp-role{font-size:1rem}
 
   /* ================= PROJECTS ================= */
   .projects{background:#13010D;border-radius:40px 40px 0 0;margin-top:-2.5rem;
@@ -307,6 +362,12 @@
   .certs h3{font-weight:800;text-transform:uppercase;font-size:1.3rem;margin-bottom:.8rem}
   .certs ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-weight:400;line-height:1.6}
   .certs li::before{content:"✦ "}
+  .honors{margin-top:1rem;border:2px solid rgba(246,220,235,.35);border-radius:28px;padding:1.75rem}
+  .honors h3{font-weight:800;text-transform:uppercase;font-size:1.3rem;margin-bottom:1.1rem}
+  .honors ul{list-style:none;display:grid;grid-template-columns:1fr;gap:.9rem 2rem}
+  @media(min-width:768px){.honors ul{grid-template-columns:1fr 1fr}}
+  .honors li{font-weight:300;line-height:1.55;opacity:.92;padding-left:1.4rem;position:relative}
+  .honors li::before{content:"✦";position:absolute;left:0;color:#FF3FA0}
 
   /* ================= CONTACT / FOOTER ================= */
   .contact{background:#13010D;padding:4rem 1.25rem 2rem;position:relative;overflow:hidden}
@@ -339,10 +400,17 @@
     .fade{opacity:1;transform:none;transition:none}
     .fade-hero{animation:none}
     .about-para .ch{opacity:1}
+    .tl-card{opacity:1;transform:none;transition:none}
+    .tl-dot{transition:none}
+    .tl-item .tl-dot,.tl-item.tl-left .tl-dot{transform:translate(-50%,-50%) scale(1)}
+    .tl-fill{height:100%}
     .contact-btn,.ghost-btn,.more-card,.contact-row{transition:none}
   }
+  @media (prefers-reduced-motion: reduce) and (min-width:860px){
+    .tl-item.tl-left .tl-dot{transform:translate(50%,-50%) scale(1)}
+  }
 </style>
-<noscript><style>.fade{opacity:1;transform:none}.about-para .ch{opacity:1}</style></noscript>
+<noscript><style>.fade{opacity:1;transform:none}.about-para .ch{opacity:1}.tl-card{opacity:1;transform:none}.tl-item .tl-dot{transform:translate(-50%,-50%) scale(1)}.tl-fill{height:100%}@media(min-width:860px){.tl-item.tl-left .tl-dot{transform:translate(50%,-50%) scale(1)}}</style></noscript>
 </head>
 <body>
 <div id="root">
@@ -406,11 +474,65 @@
       <h2 class="section-heading hero-heading fade" style="--fy:40px;--fdelay:0s">About me</h2>
       <div class="about-text-block">
         <p class="about-para" id="aboutPara"
-           aria-label="I am a B.Tech Computer Science student at IEM Kolkata (CGPA 9.21, 2023-2027) and a software developer intern at Solvrex, building full-stack and Gen-AI products -- from multi-agent recruitment platforms to RAG healthcare tools. Let's build something incredible together!"></p>
+           aria-label="I am a B.Tech Computer Science student at IEM Kolkata (CGPA 9.21, 2023-2027) and a software developer intern at Solvrex, driven by curiosity, creativity and problem-solving. I love DSA challenges -- every problem feels like a puzzle waiting to be solved -- and build technology that creates impact and simplifies lives. Beyond the screen, music, singing and painting keep that blend of logic and creativity honest. Let's build something incredible together!"></p>
         <div>
           <a class="contact-btn" href="mailto:ananyagiri158@gmail.com">Contact Me</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATIONAL JOURNEY ================= -->
+  <section class="journey" id="journey">
+    <h2 class="section-heading hero-heading fade">My Journey</h2>
+    <p class="journey-sub fade">The educational road so far — from school topper in Haldia to building Gen-AI products in Kolkata. Scroll, and the line draws itself.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="tl-track" aria-hidden="true"><div class="tl-fill" id="tlFill"></div></div>
+
+      <article class="tl-item tl-left">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <span class="tl-badge">Secondary · ICSE</span>
+          <div class="tl-score hero-heading">96.8%</div>
+          <h3>Vivekananda Mission School</h3>
+          <div class="tl-place">Haldia</div>
+          <p class="tl-desc">School Topper in the ICSE secondary examinations — where the problem-solving habit started.</p>
+        </div>
+      </article>
+
+      <article class="tl-item tl-right">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <span class="tl-badge">Higher Secondary · CBSE · PCMB</span>
+          <div class="tl-score hero-heading">92.8%</div>
+          <h3>DAV Public School</h3>
+          <div class="tl-place">Haldia</div>
+          <p class="tl-desc">One of the School Toppers in the CBSE higher secondary examinations, with Physics, Chemistry, Maths and Biology.</p>
+        </div>
+      </article>
+
+      <article class="tl-item tl-left">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <span class="tl-badge">2023–2027 · B.Tech CSE</span>
+          <div class="tl-score hero-heading">9.21 CGPA</div>
+          <h3>Institute of Engineering and Management</h3>
+          <div class="tl-place">Kolkata</div>
+          <p class="tl-desc">B.Tech in Computer Science &amp; Engineering — full-stack development, Gen-AI, system design and 1600+ DSA problems along the way.</p>
+        </div>
+      </article>
+
+      <article class="tl-item tl-right">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <span class="tl-badge">Sep 2026 – Present</span>
+          <div class="tl-score hero-heading">Now</div>
+          <h3>Software Developer Intern @ Solvrex</h3>
+          <div class="tl-place">Building Gen-AI products that ship</div>
+          <p class="tl-desc">CRM, dashboards and email automation in production — while SmartHire AI, MediExplain and FinIntel grow on the side.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -468,15 +590,27 @@
           <div class="exp-role">Software Developer Intern</div>
           <div class="exp-org">IEMA Research &amp; Development Pvt. Ltd. (IEMLabs), Kolkata</div>
           <span class="exp-date">Dec 2025 – Jan 2026</span>
-          <p>Developed the BrandStore e-commerce platform on the MERN stack, building responsive interfaces with React.js and Next.js. Built REST APIs with Node.js and Express.js and designed MongoDB schemas for user, product and order management.</p>
+          <p>Developed the BrandStore e-commerce platform on the MERN stack, building responsive interfaces with React.js and Next.js. Built REST APIs with Node.js and Express.js, designed MongoDB schemas for user, product and order management, and optimized MongoDB queries. Shipped stock management, manufacturing workflow and payment UI features.</p>
         </article>
       </div>
-      <div class="edu-line fade">
-        <div>
-          <div class="edu-main">Institute of Engineering and Management, Kolkata</div>
-          <div class="edu-sub">B.Tech Computer Science &amp; Engineering · 2023–2027 · School topper — ICSE 96.8%, CBSE 92.8%</div>
-        </div>
-        <div class="edu-score hero-heading">9.21 CGPA</div>
+
+      <div class="exp-early-label fade">Earlier internships</div>
+      <div class="exp-grid-early">
+        <article class="exp-card exp-card-early fade">
+          <div class="exp-role">Generative AI Developer Intern</div>
+          <span class="exp-date">June 2025</span>
+          <p>Built an AI chatbot and a YouTube video summarizer API using Generative AI.</p>
+        </article>
+        <article class="exp-card exp-card-early fade" style="--fdelay:.1s">
+          <div class="exp-role">Research Intern</div>
+          <span class="exp-date">June 2025 – July 2025</span>
+          <p>Developed an ML model for detection and prediction of neurological conditions like epilepsy.</p>
+        </article>
+        <article class="exp-card exp-card-early fade" style="--fdelay:.2s">
+          <div class="exp-role">Web Developer Intern</div>
+          <span class="exp-date">May 2024 – June 2024</span>
+          <p>Built a calculator and a login form using HTML, CSS and JavaScript — the first shipped web pages.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -497,7 +631,7 @@
             </div>
             <a class="ghost-btn" href="https://github.com/ananya-giri/SmartHire-final" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
-          <p class="proj-desc">A 10-agent autonomous HR platform built with CrewAI and the Gemini API for sourcing, screening, interviews and offers — with explainable AI (SHAP), Llama Guard 3 safety, GitHub auditing, scheduling and email automation.</p>
+          <p class="proj-desc">A 10-agent autonomous HR platform built with CrewAI and the Gemini API for sourcing, screening, interviews and offers — with adversarial defence and multimodal integrity verification against deepfakes, neuro-symbolic knowledge-graph matching, agentic competency verification via GitHub APIs, game-theoretic SHAP explanations and Llama Guard 3 safety guardrails.</p>
           <div class="proj-panels">
             <div class="panels-left">
               <div class="panel panel-a g1">
@@ -513,11 +647,11 @@
             <div class="panel panel-tall g2">
               <div class="p-kicker">Inside the system</div>
               <ul class="p-list">
-                <li>Explainable scoring with SHAP</li>
+                <li>Adversarial defence vs deepfakes</li>
+                <li>Neuro-symbolic knowledge-graph matching</li>
+                <li>GitHub competency verification</li>
+                <li>Game-theoretic SHAP explanations</li>
                 <li>Prompt-injection defence</li>
-                <li>GitHub competency auditing</li>
-                <li>Interview scheduling</li>
-                <li>Email workflow automation</li>
               </ul>
               <div class="p-small">Every score can explain itself — no black-box shortlists.</div>
             </div>
@@ -645,9 +779,9 @@
       <h3 class="hero-heading fade">More from GitHub</h3>
       <div class="more-grid">
         <a class="more-card" href="https://github.com/ananya-giri/Smart-Air-Pollution-Monitor" target="_blank" rel="noopener">
-          <div class="m-name">Smart Air Pollution Monitor <span class="arr">↗</span></div>
-          <p>Real-time IoT air-quality dashboard tracking pollution across major Indian cities — aligned with UN SDGs 3 &amp; 13.</p>
-          <div class="m-stack">MQTT · Open-Meteo · MongoDB · React</div>
+          <div class="m-name">IoT Cloud Monitoring Platform <span class="arr">↗</span></div>
+          <p>Smart Air Pollution Monitor — real-time IoT tracking of environmental impact across major cities, routing Open-Meteo data through a HiveMQ MQTT pub/sub broker, with MongoDB Atlas fallback and comparative Chart.js charting. Aligned with UN SDGs 3 (Good Health) &amp; 13 (Climate Action).</p>
+          <div class="m-stack">React · Node.js · MQTT · MongoDB · Chart.js</div>
         </a>
         <a class="more-card" href="https://github.com/ananya-giri/CRM-solvrex" target="_blank" rel="noopener">
           <div class="m-name">CRM Solvrex <span class="arr">↗</span></div>
@@ -718,6 +852,15 @@
           <li>Full Stack Generative &amp; Agentic AI with Python — Udemy</li>
         </ul>
       </div>
+      <div class="honors fade">
+        <h3>Honors &amp; Activities</h3>
+        <ul>
+          <li>School Topper in Secondary (ICSE); one of the School Toppers in Higher Secondary (CBSE)</li>
+          <li>GenAI Study Jam '24 — Google Developer Group</li>
+          <li>Infosys Global Hackathon 2025 participant</li>
+          <li>Member, IEEE Computer Society &amp; Google Developers Group</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -752,6 +895,7 @@
       <span>© Ananya Giri · Kolkata, India</span>
       <nav>
         <a href="#about">About</a>
+        <a href="#journey">Journey</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#home">Back to top ↑</a>
@@ -815,7 +959,7 @@
 
   /* ---------- AnimatedText: character opacity on scroll ---------- */
   var para = document.getElementById("aboutPara");
-  var aboutText = "I am a B.Tech Computer Science student at IEM Kolkata (CGPA 9.21, 2023-2027) and a software developer intern at Solvrex, building full-stack and Gen-AI products -- from multi-agent recruitment platforms to RAG healthcare tools. Let's build something incredible together!";
+  var aboutText = "I am a B.Tech Computer Science student at IEM Kolkata (CGPA 9.21, 2023-2027) and a software developer intern at Solvrex, driven by curiosity, creativity and problem-solving. I love DSA challenges -- every problem feels like a puzzle waiting to be solved -- and build technology that creates impact and simplifies lives. Beyond the screen, music, singing and painting keep that blend of logic and creativity honest. Let's build something incredible together!";
   var chars = [];
   (function buildChars(){
     var frag = document.createDocumentFragment();
@@ -847,6 +991,8 @@
 
   /* ---------- Marquee + sticky-card scale on scroll ---------- */
   var marquee = document.getElementById("marquee");
+  var timeline = document.getElementById("timeline");
+  var tlFill = document.getElementById("tlFill");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".proj-card"));
   var slots = Array.prototype.slice.call(document.querySelectorAll(".card-slot"));
   cards.forEach(function(card, i){
@@ -870,6 +1016,21 @@
       var scale = reduced ? 1 : 1 - (1 - target) * p;
       card.style.transform = "scale(" + scale.toFixed(4) + ")";
     });
+    /* timeline line draws with scroll: fill reaches the 62%-of-viewport anchor */
+    if (timeline && tlFill){
+      if (reduced){
+        tlFill.style.height = "100%";
+      } else {
+        var tRect = timeline.getBoundingClientRect();
+        var filled = clamp(vh * 0.62 - tRect.top, 0, tRect.height);
+        tlFill.style.height = (tRect.height ? (filled / tRect.height * 100) : 0).toFixed(2) + "%";
+        /* reveal fallback alongside IntersectionObserver, so a card can never stay hidden */
+        var items = timeline.querySelectorAll(".tl-item:not(.in)");
+        for (var k = 0; k < items.length; k++){
+          if (items[k].getBoundingClientRect().top < vh * 0.92) items[k].classList.add("in");
+        }
+      }
+    }
     updateChars();
   }
   var ticking = false;
@@ -886,8 +1047,10 @@
 
   /* ---------- FadeIn: whileInView once, margin 50px ---------- */
   var fades = document.querySelectorAll(".fade");
+  var tlItems = document.querySelectorAll(".tl-item");
   if (reduced || !("IntersectionObserver" in window)){
     fades.forEach(function(el){ el.classList.add("in"); });
+    tlItems.forEach(function(el){ el.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -895,9 +1058,19 @@
       });
     }, {threshold:0, rootMargin:"50px"});
     fades.forEach(function(el){ io.observe(el); });
+    /* timeline cards slide in from their side, dots pop — a touch deeper into view */
+    var tlIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); tlIo.unobserve(en.target); }
+      });
+    }, {threshold:0.18, rootMargin:"0px 0px -8% 0px"});
+    tlItems.forEach(function(el){ tlIo.observe(el); });
     /* safety sweep so nothing stays hidden after a jump / full-page capture */
     setTimeout(function(){
       fades.forEach(function(el){
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
+      });
+      tlItems.forEach(function(el){
         if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
       });
     }, 1200);
