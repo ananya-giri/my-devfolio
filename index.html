@@ -523,16 +523,6 @@
         </div>
       </article>
 
-      <article class="tl-item tl-right">
-        <span class="tl-dot" aria-hidden="true"></span>
-        <div class="tl-card">
-          <span class="tl-badge">Sep 2026 – Present</span>
-          <div class="tl-score hero-heading">Now</div>
-          <h3>Software Developer Intern @ Solvrex</h3>
-          <div class="tl-place">Building Gen-AI products that ship</div>
-          <p class="tl-desc">CRM, dashboards and email automation in production — while SmartHire AI, MediExplain and FinIntel grow on the side.</p>
-        </div>
-      </article>
     </div>
   </section>
 
@@ -993,6 +983,21 @@
   var marquee = document.getElementById("marquee");
   var timeline = document.getElementById("timeline");
   var tlFill = document.getElementById("tlFill");
+  var tlTrack = timeline ? timeline.querySelector(".tl-track") : null;
+  /* the track ends at the last node's dot, not at the bottom of its card */
+  function sizeTlTrack(){
+    if (!timeline || !tlTrack) return;
+    var items = timeline.querySelectorAll(".tl-item");
+    if (!items.length) return;
+    var last = items[items.length - 1];
+    var dot = last.querySelector(".tl-dot");
+    var endY = last.offsetTop + (dot ? dot.offsetTop : 0);
+    var h = Math.max(0, endY - tlTrack.offsetTop);
+    if (Math.abs(h - tlTrack.offsetHeight) > 1){
+      tlTrack.style.bottom = "auto";
+      tlTrack.style.height = h + "px";
+    }
+  }
   var cards = Array.prototype.slice.call(document.querySelectorAll(".proj-card"));
   var slots = Array.prototype.slice.call(document.querySelectorAll(".card-slot"));
   cards.forEach(function(card, i){
@@ -1016,12 +1021,14 @@
       var scale = reduced ? 1 : 1 - (1 - target) * p;
       card.style.transform = "scale(" + scale.toFixed(4) + ")";
     });
-    /* timeline line draws with scroll: fill reaches the 62%-of-viewport anchor */
+    /* timeline line draws with scroll: fill reaches the 62%-of-viewport anchor,
+       and stops at the last node's dot (the end of the track) */
     if (timeline && tlFill){
+      sizeTlTrack();
       if (reduced){
         tlFill.style.height = "100%";
       } else {
-        var tRect = timeline.getBoundingClientRect();
+        var tRect = (tlTrack || timeline).getBoundingClientRect();
         var filled = clamp(vh * 0.62 - tRect.top, 0, tRect.height);
         tlFill.style.height = (tRect.height ? (filled / tRect.height * 100) : 0).toFixed(2) + "%";
         /* reveal fallback alongside IntersectionObserver, so a card can never stay hidden */
