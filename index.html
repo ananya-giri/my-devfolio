@@ -351,12 +351,28 @@
   @media(min-width:640px){.achieve{padding:2rem 2rem 7rem}}
   @media(min-width:768px){.achieve{padding:2rem 2.5rem 8rem}}
   .achieve-inner{max-width:1200px;margin:0 auto}
-  .achieve h2{margin-bottom:3.5rem}
+  .achieve h2{margin-bottom:3.5rem;font-size:clamp(2.4rem,9.8vw,132px)}
   .ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   @media(min-width:900px){.ach-grid{grid-template-columns:1fr 1fr 1fr}}
   .ach{border:2px solid rgba(246,220,235,.35);border-radius:28px;padding:1.5rem}
   .ach .a-big{font-weight:900;line-height:.95;font-size:clamp(1.9rem,5vw,3.4rem)}
   .ach .a-label{font-weight:300;opacity:.8;line-height:1.5;margin-top:.5rem;font-size:.95rem}
+  a.ach{display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    transition:border-color .25s ease,background .25s ease,transform .25s ease}
+  a.ach:hover{border-color:rgba(255,176,224,.9);background:rgba(224,21,127,.1);transform:translateY(-3px)}
+  a.ach:focus-visible{outline:3px solid #FF3FA0;outline-offset:3px}
+  .ach .a-link{margin-top:auto;padding-top:1rem;font-size:.7rem;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:#FFB0E0}
+  a.ach-feature{grid-column:1/-1;flex-direction:row;align-items:center;gap:1.25rem;
+    border-color:transparent;color:#fff;
+    background:linear-gradient(123deg,#2A0019 7%,#E0157F 45%,#FF3FA0 75%,#F8752C 110%)}
+  .ach-feature:hover{background:linear-gradient(123deg,#2A0019 7%,#E0157F 45%,#FF3FA0 75%,#F8752C 110%);
+    filter:brightness(1.07)}
+  .ach-feature .a-big{font-size:clamp(3.4rem,10vw,6rem);color:#fff}
+  .ach-feature .a-body{flex:1;min-width:0}
+  .ach-feature .a-label{opacity:.95;font-size:clamp(1rem,2.4vw,1.3rem);margin-top:0;font-weight:500}
+  .ach-feature .a-link{color:#fff;margin-top:.6rem;padding-top:0}
+  @media(max-width:480px){.ach{padding:1.15rem}.ach-feature{gap:1rem;padding:1.35rem}}
   .certs{margin-top:1rem;border-radius:28px;padding:1.75rem;color:#fff;
     background:linear-gradient(123deg,#2A0019 7%,#E0157F 45%,#FF3FA0 75%,#F8752C 110%)}
   .certs h3{font-weight:800;text-transform:uppercase;font-size:1.3rem;margin-bottom:.8rem}
@@ -404,7 +420,7 @@
     .tl-dot{transition:none}
     .tl-item .tl-dot,.tl-item.tl-left .tl-dot{transform:translate(-50%,-50%) scale(1)}
     .tl-fill{height:100%}
-    .contact-btn,.ghost-btn,.more-card,.contact-row{transition:none}
+    .contact-btn,.ghost-btn,.more-card,.contact-row,a.ach{transition:none}
   }
   @media (prefers-reduced-motion: reduce) and (min-width:860px){
     .tl-item.tl-left .tl-dot{transform:translate(50%,-50%) scale(1)}
@@ -825,11 +841,18 @@
   <!-- ================= ACHIEVEMENTS ================= -->
   <section class="achieve" id="achievements">
     <div class="achieve-inner">
-      <h2 class="section-heading hero-heading fade">Proof of work</h2>
+      <h2 class="section-heading hero-heading fade">The Scoreboard</h2>
       <div class="ach-grid">
-        <div class="ach fade"><div class="a-big hero-heading">1864</div><p class="a-label">LeetCode Knight badge — peak rating 1864</p></div>
-        <div class="ach fade"><div class="a-big hero-heading">1600+</div><p class="a-label">DSA problems solved across platforms</p></div>
-        <div class="ach fade"><div class="a-big hero-heading">Rank 21</div><p class="a-label">Institute rank on GeeksforGeeks</p></div>
+        <a class="ach ach-feature fade" href="https://codolio.com/profile/ananya-giri" target="_blank" rel="noopener" aria-label="#1 rank holder of my university (UEM) on Codolio — view Codolio profile">
+          <div class="a-big">#1</div>
+          <div class="a-body">
+            <p class="a-label">Rank holder of my university (UEM) on Codolio</p>
+            <div class="a-link">Codolio ↗</div>
+          </div>
+        </a>
+        <a class="ach fade" href="https://codolio.com/profile/ananya-giri" target="_blank" rel="noopener" aria-label="LeetCode Knight badge, peak rating 1864 — view Codolio profile"><div class="a-big hero-heading">1864</div><p class="a-label">LeetCode Knight badge — peak rating 1864</p><div class="a-link">Codolio ↗</div></a>
+        <a class="ach fade" href="https://codolio.com/profile/ananya-giri" target="_blank" rel="noopener" aria-label="1600+ DSA problems solved across platforms — view Codolio profile"><div class="a-big hero-heading">1600+</div><p class="a-label">DSA problems solved across platforms</p><div class="a-link">Codolio ↗</div></a>
+        <a class="ach fade" href="https://codolio.com/profile/ananya-giri" target="_blank" rel="noopener" aria-label="Rank 21 institute rank on GeeksforGeeks — view Codolio profile"><div class="a-big hero-heading">Rank 21</div><p class="a-label">Institute rank on GeeksforGeeks</p><div class="a-link">Codolio ↗</div></a>
         <div class="ach fade"><div class="a-big hero-heading">Top 150</div><p class="a-label">PwC Launchpad Program at PwC AC India — 5 industry micro-certifications</p></div>
         <div class="ach fade"><div class="a-big hero-heading">Cohort-9</div><p class="a-label">Infosys Pragati — industry AI, cloud computing and leadership</p></div>
         <div class="ach fade"><div class="a-big hero-heading">Pull Shark ×2</div><p class="a-label">GitHub achievement badges — Pull Shark (Bronze) and YOLO</p></div>
