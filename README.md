@@ -6,7 +6,7 @@ Dark candy-gloss developer portfolio for **Ananya Giri**, Full Stack Developer &
 
 - B.Tech CSE, Institute of Engineering and Management, Kolkata (CGPA 9.21, 2023–2027)
 - Software Developer Intern at Solvrex Private Limited (Sep–Dec 2026)
-- #1 rank holder of her university (UEM) on Codolio; LeetCode Knight (peak 1975); 1600+ DSA problems
+- #1 rank holder of her university (UEM) on Codolio; LeetCode Knight (peak 1945); 1600+ DSA problems
 - Projects: SmartHire AI, NewsNugget, MediExplain, FinIntel and more
 
 ## Run it
