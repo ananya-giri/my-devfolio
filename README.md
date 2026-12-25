@@ -2,7 +2,6 @@
 
 Dark candy-gloss developer portfolio for **Ananya Giri**, Full Stack Developer & Gen-AI Enthusiast.
 
-🌐 Live: https://ananya-giri.github.io/my-devfolio/
 
 - B.Tech CSE, Institute of Engineering and Management, Kolkata (CGPA 9.21, 2023–2027)
 - Software Developer Intern at Solvrex Private Limited (Sep–Dec 2026)
